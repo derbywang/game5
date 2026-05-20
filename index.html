@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五子棋</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #2b2b2b;
+      color: #f0f0f0;
+    }
+    h1 { margin: 8px 0; font-weight: 600; }
+    #status { font-size: 18px; min-height: 24px; }
+    #board {
+      background: #e3b96b;
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+    }
+    .controls { display: flex; gap: 12px; }
+    button {
+      padding: 8px 18px;
+      font-size: 15px;
+      border: none;
+      border-radius: 6px;
+      background: #4a7dff;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover { background: #6a93ff; }
+  </style>
+</head>
+<body>
+  <h1>五子棋</h1>
+  <div id="status">黑棋先手</div>
+  <canvas id="board"></canvas>
+  <div class="controls">
+    <button id="restart">重新开始</button>
+    <button id="undo">悔棋</button>
+  </div>
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>

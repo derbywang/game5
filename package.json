@@ -1,0 +1,12 @@
+{
+  "name": "game5",
+  "version": "1.0.0",
+  "description": "五子棋小游戏",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "build": "echo \"无需构建，直接打开 index.html 即可\"",
+    "typecheck": "tsc --noEmit --allowJs --checkJs src/game.js"
+  },
+  "license": "MIT"
+}
