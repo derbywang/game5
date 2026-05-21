@@ -6,7 +6,10 @@
   "scripts": {
     "start": "npx serve .",
     "build": "echo \"无需构建，直接打开 index.html 即可\"",
-    "typecheck": "tsc --noEmit --allowJs --checkJs src/game.js"
+    "typecheck": "tsc -p tsconfig.json"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
 }

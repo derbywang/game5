@@ -9,17 +9,21 @@ const EMPTY = 0;
 const BLACK = 1;
 const WHITE = 2;
 
-const canvas = document.getElementById('board');
-const ctx = canvas.getContext('2d');
-const statusEl = document.getElementById('status');
-const restartBtn = document.getElementById('restart');
-const undoBtn = document.getElementById('undo');
+// getElementById 返回 HTMLElement | null，这里断言为具体类型以便类型检查通过
+const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('board'));
+const ctx = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'));
+const statusEl = /** @type {HTMLElement} */ (document.getElementById('status'));
+const restartBtn = /** @type {HTMLElement} */ (document.getElementById('restart'));
+const undoBtn = /** @type {HTMLElement} */ (document.getElementById('undo'));
 
 canvas.width = canvas.height = PADDING * 2 + CELL * (SIZE - 1);
+
+/** @typedef {{ row: number, col: number, color: number }} Move 一手落子记录 */
 
 // 用二维数组保存棋盘状态，moves 记录每一手以支持悔棋
 let board = createBoard();
 let current = BLACK;
+/** @type {Move[]} */
 let moves = [];
 let gameOver = false;
 
@@ -57,6 +61,12 @@ function drawBoard() {
 }
 
 // 绘制单颗棋子，带高光与最后一手标记
+/**
+ * @param {number} row 行
+ * @param {number} col 列
+ * @param {number} color 颜色（BLACK / WHITE）
+ * @param {boolean} isLast 是否为最后一手
+ */
 function drawStone(row, col, color, isLast) {
   const x = PADDING + col * CELL;
   const y = PADDING + row * CELL;
@@ -98,6 +108,10 @@ function render() {
 }
 
 // 把鼠标坐标转换为最接近的交叉点
+/**
+ * @param {MouseEvent} evt 鼠标事件
+ * @returns {{ row: number, col: number } | null} 命中的交叉点，越界时为 null
+ */
 function locate(evt) {
   const rect = canvas.getBoundingClientRect();
   const x = (evt.clientX - rect.left) * (canvas.width / rect.width);
@@ -109,6 +123,12 @@ function locate(evt) {
 }
 
 // 判断在 (row,col) 落子后该颜色是否连成五子
+/**
+ * @param {number} row 行
+ * @param {number} col 列
+ * @param {number} color 颜色（BLACK / WHITE）
+ * @returns {boolean} 是否连成五子
+ */
 function checkWin(row, col, color) {
   const dirs = [
     [0, 1],  // 横向
@@ -133,10 +153,15 @@ function checkWin(row, col, color) {
   return false;
 }
 
+/** @param {string} text 状态文案 */
 function updateStatus(text) {
   statusEl.textContent = text;
 }
 
+/**
+ * @param {number} row 行
+ * @param {number} col 列
+ */
 function place(row, col) {
   if (gameOver || board[row][col] !== EMPTY) return;
 
@@ -163,6 +188,7 @@ function place(row, col) {
 function undo() {
   if (moves.length === 0 || gameOver) return;
   const last = moves.pop();
+  if (!last) return; // 已由上方长度判断保证非空，这里仅为类型收窄
   board[last.row][last.col] = EMPTY;
   current = last.color;
   render();
